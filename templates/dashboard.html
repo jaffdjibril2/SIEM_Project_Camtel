@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>SIEM Dashboard</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+
+        body{
+            background:#f4f7fc;
+        }
+
+        .navbar-custom{
+            background:#1e293b;
+        }
+
+        .card-stat{
+            border:none;
+            border-radius:15px;
+            box-shadow:0 4px 12px rgba(0,0,0,.1);
+        }
+
+        .table-container{
+            background:white;
+            border-radius:15px;
+            padding:20px;
+            box-shadow:0 4px 12px rgba(0,0,0,.08);
+        }
+
+        .dashboard-title{
+            font-weight:bold;
+            color:#1e293b;
+        }
+
+        .danger-event{
+            color:#dc3545;
+            font-weight:bold;
+        }
+
+        .warning-event{
+            color:#fd7e14;
+            font-weight:bold;
+        }
+
+        .success-event{
+            color:#198754;
+            font-weight:bold;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark navbar-custom">
+
+    <div class="container-fluid">
+
+        #
+            🛡️ SIEM Dashboard
+        </a>
+
+        <div>
+
+            <a href="/
+
+            alerts" class="btn btn-danger">
+                Alerts
+            </a>
+
+        </div>
+
+    </div>
+
+</nav>
+
+<div class="container mt-4">
+
+    <div class="row mb-4">
+
+        <div class="col-md-3">
+
+            <div class="card card-stat text-center">
+
+                <div class="card-body">
+
+                    <h2>{{ events|length }}</h2>
+
+                    <h6>Total Events</h6>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="card card-stat text-center">
+
+                <div class="card-body">
+
+                    <h2 class="text-danger">LIVE</h2>
+
+                    <h6>Status</h6>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="card card-stat text-center">
+
+                <div class="card-body">
+
+                    <h2>24/7</h2>
+
+                    <h6>Monitoring</h6>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="card card-stat text-center">
+
+                <div class="card-body">
+
+                    <h2>SIEM</h2>
+
+                    <h6>Collector</h6>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="table-container">
+
+        <h3 class="dashboard-title mb-4">
+            Security Events
+        </h3>
+
+        /dashboard
+
+            <div class="col-md-4">
+
+                <input
+                    type="text"
+                    name="username"
+                    class="form-control"
+                    placeholder="Username"
+                    value="{{ username }}"
+                >
+
+            </div>
+
+            <div class="col-md-4">
+
+                <input
+                    type="text"
+                    name="server"
+                    class="form-control"
+                    placeholder="Server"
+                    value="{{ server }}"
+                >
+
+            </div>
+
+            <div class="col-md-2">
+
+                <input
+                    type="number"
+                    name="event_id"
+                    class="form-control"
+                    placeholder="Event ID"
+                    value="{{ event_id if event_id else '' }}"
+                >
+
+            </div>
+
+            <div class="col-md-2">
+
+                <button
+                    class="btn btn-primary w-100"
+                    type="submit"
+                >
+                    Search
+                </button>
+
+            </div>
+
+        </form>
+
+        <table class="table table-hover">
+
+            <thead class="table-dark">
+
+                <tr>
+                    <th>ID</th>
+                    <th>Server</th>
+                    <th>User</th>
+                    <th>Event ID</th>
+                    <th>Source IP</th>
+                    <th>Details</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+            {% for event in events %}
+
+                <tr>
+
+                    <td>{{ event.id }}</td>
+
+                    <td>{{ event.server_name }}</td>
+
+                    <td>{{ event.username }}</td>
+
+                    <td>
+
+                        {% if event.event_id == 1102 %}
+
+                            <span class="danger-event">
+                                {{ event.event_id }}
+                            </span>
+
+                        {% elif event.event_id == 4720 %}
+
+                            <span class="warning-event">
+                                {{ event.event_id }}
+                            </span>
+
+                        {% else %}
+
+                            <span class="success-event">
+                                {{ event.event_id }}
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+                    <td>{{ event.source_ip }}</td>
+
+                    <td>{{ event.details }}</td>
+
+                </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>
