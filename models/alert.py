@@ -1,5 +1,5 @@
 from sqlalchemy import Column, Integer, String, DateTime, Boolean
-from datetime import datetime
+from datetime import datetime, timedelta
 from database.database import Base
 
 
@@ -11,7 +11,7 @@ class Alert(Base):
 
     timestamp = Column(
         DateTime,
-        default=datetime.utcnow
+        default=lambda: datetime.utcnow() + timedelta(hours=1)
     )
 
     event_id = Column(Integer)
@@ -28,4 +28,3 @@ class Alert(Base):
         Boolean,
         default=False
     )
-    

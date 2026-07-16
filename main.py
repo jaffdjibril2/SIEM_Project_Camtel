@@ -14,6 +14,8 @@ from schemas.event_schema import EventCreate
 
 from models.event import Event
 
+from auth import verifier_identifiants
+
 
 Base.metadata.create_all(bind=engine)
 
@@ -137,7 +139,8 @@ def dashboard(
     username: str = "",
     server: str = "",
     event_id: int | None = None,
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    utilisateur: str = Depends(verifier_identifiants)
 ):
 
     query = db.query(Event)
@@ -176,7 +179,8 @@ def dashboard(
 @app.get("/alerts", response_class=HTMLResponse)
 def alerts_page(
     request: Request,
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    utilisateur: str = Depends(verifier_identifiants)
 ):
 
     alerts = db.query(Alert)\
